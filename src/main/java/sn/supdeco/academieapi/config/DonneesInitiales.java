@@ -46,6 +46,9 @@ public class DonneesInitiales implements ApplicationRunner {
     @Override
     @Transactional
     public void run(ApplicationArguments args) {
+        if (filieres.count() > 0) {
+            return; // déjà initialisé
+        }
 
         creerSiAbsent("admin", "Admin@2026", Role.ADMIN);
         creerSiAbsent("gueye", "Gueye@2026", Role.ENSEIGNANT);
